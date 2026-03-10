@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical Protocol</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --panel-bg: #161b22;
+            --text-main: #c9d1d9;
+            --accent: #58a6ff;
+            --accent-hover: #79c0ff;
+            --success: #2ea043;
+            --error: #f85149;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(88, 166, 255, 0.4);
+        }
+
+        .container {
+            background-color: var(--panel-bg);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid #30363d;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .math-symbol {
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 1.5rem;
+            color: white;
+            padding: 0.5rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background-color: #010409;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: white;
+            font-size: 1.1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.3);
+        }
+
+        .submit-btn {
+            background-color: var(--accent);
+            color: #0d1117;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            display: block;
+            width: 100%;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            font-weight: bold;
+            text-align: center;
+            min-height: 24px;
+        }
+
+        .correct { color: var(--success); }
+        .wrong { color: var(--error); }
+
+        /* Modal Overlay styled */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(1, 4, 9, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: linear-gradient(145deg, #161b22, #0d1117);
+            padding: 3rem;
+            border-radius: 16px;
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 50px rgba(88, 166, 255, 0.2);
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            transform: translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal h2 {
+            color: var(--success);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(46, 160, 67, 0.4);
+        }
+
+        .modal p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #fff;
+        }
+
+        .clues-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .clue-box {
+            background: #010409;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent);
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Decryption Protocol</h1>
+
+    <div class="container">
+        <p style="text-align: center; margin-top: 0; font-style: italic; color: #8b949e; margin-bottom: 2rem;">
+            Solve the integrals to prove authorization.
+        </p>
+
+        <div class="question">
+            <div>1. Evaluate the definite integral:</div>
+            <div class="math-symbol">&int;<sub>0</sub><sup>2</sup> (3x<sup>2</sup>) dx</div>
+            <input type="text" id="q1" placeholder="Enter integer value..." autocomplete="off">
+        </div>
+
+        <div class="question">
+            <div>2. Evaluate the definite integral:</div>
+            <div class="math-symbol">&int;<sub>1</sub><sup>3</sup> (2x + 1) dx</div>
+            <input type="text" id="q2" placeholder="Enter integer value..." autocomplete="off">
+        </div>
+
+        <div class="question">
+            <div>3. Evaluate the definite integral:</div>
+            <div class="math-symbol">&int;<sub>0</sub><sup>&pi;/2</sup> cos(x) dx</div>
+            <input type="text" id="q3" placeholder="Enter integer value..." autocomplete="off">
+        </div>
+
+        <button class="submit-btn" onclick="checkAnswers()">VERIFY</button>
+        <div id="feedback" class="feedback"></div>
+    </div>
+
+    <div id="successModal" class="modal-overlay">
+        <div class="modal">
+            <h2>Access Granted</h2>
+            <p>Your logic is sound. The protocol has been decrypted successfully.</p>
+            <div class="clues-container">
+                <div class="clue-box">
+                    <span>Clue I:<br><br>"I speak without a mouth and hear without ears.
+Thousands of voices live with me through the years.
+I hold worlds of knowledge yet never roam,
+Seek the silent palace where ideas find a home."</span>
+                </div>
+                <div class="clue-box">
+                    <span>Clue II:<br><br>"I am the place where:
+Silence is golden,
+Pages whisper stories,
+And knowledge sleeps in numbered rows.
+Find me where students borrow worlds they cannot own."</span>
+                </div>
+                <div class="clue-box">
+                    <span>Clue III:<br><br>"Not a temple, yet people seek enlightenment here.
+Not a forest, yet it contains thousands of leaves.
+Not a market, yet you can borrow treasures.
+Where am I?"</span>
+                </div>
+            </div>
+            <button class="submit-btn" style="margin-top: 2rem; width: auto; padding: 10px 20px; font-size: 1rem;" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // the correct answers to the math problems
+        const answers = {
+            q1: "8",
+            q2: "10",
+            q3: "1"
+        };
+
+        function checkAnswers() {
+            const val1 = document.getElementById('q1').value.trim();
+            const val2 = document.getElementById('q2').value.trim();
+            const val3 = document.getElementById('q3').value.trim();
+            const feedbackEl = document.getElementById('feedback');
+
+            if (val1 === answers.q1 && val2 === answers.q2 && val3 === answers.q3) {
+                feedbackEl.textContent = "";
+                feedbackEl.className = "feedback correct";
+                document.getElementById('successModal').classList.add('active');
+            } else {
+                feedbackEl.textContent = "Incorrect output detected. Please reconsider your calculations.";
+                feedbackEl.className = "feedback wrong";
+                
+                // Add shake animation effect on button
+                const btn = document.querySelector('.submit-btn');
+                btn.style.transform = 'translate(-5px)';
+                setTimeout(() => btn.style.transform = 'translate(5px)', 50);
+                setTimeout(() => btn.style.transform = 'translate(-5px)', 100);
+                setTimeout(() => btn.style.transform = 'translate(5px)', 150);
+                setTimeout(() => btn.style.transform = 'translate(0)', 200);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
